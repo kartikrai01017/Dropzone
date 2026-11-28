@@ -1,0 +1,146 @@
+[
+  {
+    "id": "module-4-notes",
+    "title": "Module 4 notes",
+    "subject": "AOA",
+    "type": "pdf",
+    "uploader": "Priya Raman",
+    "updated": "Recently",
+    "description": "Shared class resource"
+  },
+  {
+    "id": "section-4-2-marked-important",
+    "title": "Section 4.2 marked important",
+    "subject": "AOA",
+    "type": "note",
+    "uploader": "Aisha Bello",
+    "updated": "Recently",
+    "description": "Shared class resource"
+  },
+  {
+    "id": "lab-3-walkthrough",
+    "title": "Lab 3 walkthrough",
+    "subject": "OOP",
+    "type": "pdf",
+    "uploader": "Dev Patel",
+    "updated": "Recently",
+    "description": "Shared class resource"
+  },
+  {
+    "id": "midterm-review-deck",
+    "title": "Midterm review deck",
+    "subject": "AOA",
+    "type": "slide",
+    "uploader": "Prof. Chen",
+    "updated": "Recently",
+    "description": "Shared class resource"
+  },
+  {
+    "id": "quiz-2-solutions",
+    "title": "Quiz 2 solutions",
+    "subject": "DBMS",
+    "type": "pdf",
+    "uploader": "Nadia Rahman",
+    "updated": "Recently",
+    "description": "Shared class resource"
+  },
+  {
+    "id": "midterm-study-guide",
+    "title": "Midterm study guide",
+    "subject": "AOA",
+    "type": "pdf",
+    "uploader": "Jordan Kim",
+    "updated": "Recently",
+    "description": "Shared class resource"
+  },
+  {
+    "id": "binary-trees-cheat-sheet",
+    "title": "Binary Trees Cheat Sheet",
+    "subject": "Data Structures",
+    "type": "pdf",
+    "uploader": "Priya Raman",
+    "updated": "Oct 16",
+    "description": "Shared class resource"
+  },
+  {
+    "id": "graph-algorithms-recap",
+    "title": "Graph Algorithms Recap",
+    "subject": "Data Structures",
+    "type": "slide",
+    "uploader": "Dev Patel",
+    "updated": "Oct 17",
+    "description": "Shared class resource"
+  },
+  {
+    "id": "dbms-normalization-notes",
+    "title": "DBMS Normalization Notes",
+    "subject": "Database Management",
+    "type": "pdf",
+    "uploader": "Marcus Lee",
+    "updated": "Oct 18",
+    "description": "Shared class resource"
+  },
+  {
+    "id": "isolation-levels-discussion",
+    "title": "Isolation Levels Discussion",
+    "subject": "Database Management",
+    "type": "note",
+    "uploader": "Aisha Bello",
+    "updated": "Oct 19",
+    "description": "Shared class resource"
+  },
+  {
+    "id": "week-6-revision-checklist",
+    "title": "Week 6 Revision Checklist",
+    "subject": "Database Management",
+    "type": "doc",
+    "uploader": "Imani Cole",
+    "updated": "Oct 19",
+    "description": "Shared class resource"
+  },
+  {
+    "id": "logic-and-proofs-slides",
+    "title": "Logic and Proofs Slides",
+    "subject": "Discrete Mathematics",
+    "type": "slide",
+    "uploader": "Prof. Chen",
+    "updated": "Oct 15",
+    "description": "Shared class resource"
+  },
+  {
+    "id": "set-theory-summary",
+    "title": "Set Theory Summary",
+    "subject": "Discrete Mathematics",
+    "type": "doc",
+    "uploader": "Imani Cole",
+    "updated": "Oct 14",
+    "description": "Shared class resource"
+  },
+  {
+    "id": "course-syllabus",
+    "title": "Course Syllabus",
+    "subject": "Other",
+    "type": "pdf",
+    "uploader": "Prof. Chen",
+    "updated": "Sep 1",
+    "description": "Shared class resource"
+  },
+  {
+    "id": "academic-calendar-2026",
+    "title": "Academic Calendar 2026",
+    "subject": "Other",
+    "type": "pdf",
+    "uploader": "Admin",
+    "updated": "Sep 2",
+    "description": "Shared class resource"
+  },
+  {
+    "id": "group-project-guidelines",
+    "title": "Group Project Guidelines",
+    "subject": "Other",
+    "type": "doc",
+    "uploader": "Prof. Chen",
+    "updated": "Oct 5",
+    "description": "Shared class resource"
+  }
+]
