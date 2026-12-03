@@ -1,6 +1,18 @@
 import type { JSX } from "react";
+import type { DemoClass } from "@/lib/classes";
 
-export function Sidebar(): JSX.Element {
+export type SidebarProps = {
+  classes: DemoClass[];
+  selectedClass: string;
+  profileDisplay: { name: string; avatarMark: string; roleLabel: string; email: string } | null;
+  onSelectClass: (name: string) => void;
+};
+
+export function Sidebar({ classes, selectedClass, profileDisplay, onSelectClass }: SidebarProps): JSX.Element {
+  const name = profileDisplay?.name || "Alex Rivera";
+  const mark = profileDisplay?.avatarMark || "AR";
+  const role = profileDisplay?.roleLabel || "Student · Section A";
+  const email = profileDisplay?.email || "alex.rivera@uni.edu";
   return (
     <aside className="sidebar">
     <div className="brand">
@@ -21,7 +33,7 @@ export function Sidebar(): JSX.Element {
       </div>
     </div>
     <div className="class-wrap" style={{ position: "relative", margin: "0 2px 16px" }}>
-      <button aria-label="Switch class" className="class-pill" data-class-toggle="">
+      <button aria-label="Switch class" aria-expanded="false" className="class-pill" data-class-toggle="">
         <span className="cp-icon">
           <svg viewBox="0 0 24 24">
             <rect height="16" rx="2.5" width="17" x="3.5" y="4.5" />
@@ -33,7 +45,7 @@ export function Sidebar(): JSX.Element {
 {"Class"}
           </span>
           <span className="cp-name">
-{"Data Structures 201"}
+            {selectedClass}
           </span>
         </span>
         <span aria-hidden="true" className="cp-chev">
@@ -43,43 +55,40 @@ export function Sidebar(): JSX.Element {
         </span>
       </button>
       <div className="class-dropdown" id="class-dropdown">
-        <div className="cd-label">
-{"Your classes"}
+        <div className="cd-quick-actions">
+          <button className="cd-create" data-action="create-class" type="button">
+            <span aria-hidden="true" className="cd-create-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+            </span>
+            <span>Create class</span>
+          </button>
+          <form className="cd-join" onSubmit={(event) => event.preventDefault()}>
+            <input aria-label="Class code" autoComplete="off" inputMode="numeric" maxLength={4} name="class-code" placeholder="Class code" type="text" />
+            <button aria-label="Join a class" data-action="join-class" type="submit">Join</button>
+          </form>
         </div>
-        <a className="cd-item active" data-class-name="Data Structures 201" href="#">
-          <span className="cd-dot" />
-          <span className="cd-name">
-{"Data Structures 201"}
-          </span>
-          <span className="cd-check">
-{"✓"}
-          </span>
-        </a>
-        <a className="cd-item" data-class-name="Database Management" href="#">
-          <span className="cd-dot" />
-          <span className="cd-name">
-{"Database Management"}
-          </span>
-        </a>
-        <a className="cd-item" data-class-name="Computer Networks" href="#">
-          <span className="cd-dot" />
-          <span className="cd-name">
-{"Computer Networks"}
-          </span>
-        </a>
-        <div className="cd-divider" />
-        <button className="cd-action" data-action="join-class">
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <path d="M12 5v14M5 12h14" />
-          </svg>
-{"\r\n        Join a class\r\n      "}
-        </button>
-        <button className="cd-action" data-action="create-class">
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <path d="M12 5v14M5 12h14" />
-          </svg>
-{"\r\n        Create a class\r\n      "}
-        </button>
+        <div className="cd-label">
+          Your classes
+        </div>
+        {classes.map((item) => {
+          const active = item.name === selectedClass;
+          return (
+            <a
+              aria-current={active ? "true" : undefined}
+              className={`cd-item${active ? " active" : ""}`}
+              data-class-name={item.name}
+              href="#"
+              key={item.name}
+            >
+              <span aria-hidden="true" className="cd-dot" />
+              <span className="cd-name">{item.name}</span>
+              <span className="cd-course-code">{item.code}</span>
+              {active && <span aria-hidden="true" className="cd-check">✓</span>}
+            </a>
+          );
+        })}
       </div>
     </div>
     <nav aria-label="Class navigation" className="nav">
@@ -133,14 +142,14 @@ export function Sidebar(): JSX.Element {
     <div className="profile-wrap" style={{ position: "relative", marginTop: "auto" }}>
       <div className="profile" data-profile-toggle="" style={{ cursor: "pointer" }}>
         <div className="avatar">
-{"AR"}
+{mark}
         </div>
         <div className="profile-copy">
           <div className="profile-name">
-{"Alex Rivera"}
+{name}
           </div>
           <div className="profile-role">
-{"Student · Section A"}
+{role}
           </div>
         </div>
         <span aria-hidden="true" className="cp-chev">
@@ -152,17 +161,17 @@ export function Sidebar(): JSX.Element {
       <div className="profile-dropdown" id="profile-dropdown">
         <div className="pd-header">
           <div className="avatar">
-{"AR"}
+{mark}
           </div>
           <div>
             <div className="pd-name">
-{"Alex Rivera"}
+{name}
             </div>
             <div className="pd-role">
-{"Student · Section A"}
+{role}
             </div>
             <div className="pd-email">
-{"alex.rivera@uni.edu"}
+{email}
             </div>
           </div>
         </div>

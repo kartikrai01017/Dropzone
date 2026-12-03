@@ -1,4 +1,6 @@
 import type { JSX } from "react";
+import { CatchupCard } from "@/components/workspace/CatchupCard";
+import { CatchupTrigger } from "@/components/workspace/CatchupTrigger";
 
 export function HomeView(): JSX.Element {
   return (
@@ -32,6 +34,7 @@ export function HomeView(): JSX.Element {
           </div>
         </div>
         <div className="head-actions">
+          <CatchupTrigger />
           <a aria-label="View class members" className="avatar-stack" href="/members">
             <span className="mini">
               {"PR"}
@@ -480,6 +483,7 @@ export function HomeView(): JSX.Element {
           </a>
         </div>
       </section>
+      <CatchupCard />
       <div className="bottom-grid">
         <div className="card">
           <div className="card-head">
