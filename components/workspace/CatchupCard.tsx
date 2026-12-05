@@ -3,78 +3,83 @@
 import type { JSX } from "react";
 import Link from "next/link";
 import { useWorkspaceData } from "@/components/workspace/WorkspaceDataProvider";
+import { catchupIcon } from "@/components/workspace/catchup-meta";
 import { formatRelativeTime } from "@/lib/workspace";
 
 export function CatchupCard(): JSX.Element {
   const data = useWorkspaceData();
   const openCatchup = () => window.dispatchEvent(new Event("dropzone:open-catchup"));
+
+  const total = data.catchup.length;
   const unread = [...data.catchup]
     .filter((item) => !item.read)
     .sort((a, b) => a.priority - b.priority || b.createdAt.localeCompare(a.createdAt));
-  const items = unread.slice(0, 4);
-  const counts = unread.reduce(
-    (acc, item) => {
-      if (item.type === "mention" || item.type === "reply") acc.replies += 1;
-      else if (item.type === "deadline") acc.deadlines += 1;
-      else if (item.type === "file") acc.files += 1;
-      else acc.other += 1;
-      return acc;
-    },
-    { replies: 0, deadlines: 0, files: 0, other: 0 },
-  );
+  const readCount = total - unread.length;
+  const percent = total ? Math.round((readCount / total) * 100) : 100;
+  const items = unread.slice(0, 3);
 
   return (
-    <section className="card catchup-card">
-      <div className="card-head">
-        <div>
-          <h3>While you were away</h3>
-          <span className="hint">Personal catch-up · since your last visit</span>
+    <section className="card cu-home-card">
+      <div className="cu-home-intro">
+        <span className="cu-home-kicker">Catch-up</span>
+        <h3>While you were away</h3>
+        <p>{unread.length ? `${unread.length} waiting since your last visit` : "You're up to date"}</p>
+        <div
+          aria-label={`${readCount} of ${total} caught up`}
+          aria-valuemax={Math.max(total, 1)}
+          aria-valuemin={0}
+          aria-valuenow={readCount}
+          className="cu-home-meter"
+          role="progressbar"
+        >
+          <span style={{ width: `${percent}%` }} />
         </div>
-        <button className="link catchup-open-all" onClick={openCatchup} type="button">See all</button>
+        <span className="cu-home-progress-label">{readCount} of {total} caught up</span>
       </div>
 
-      {items.length === 0 ? (
-        <div className="catchup-empty">
-          <span className="catchup-empty-mark">✓</span>
+      {items.length ? (
+        <div className="cu-home-list">
+          {items.map((item) => (
+            <Link
+              className="cu-home-row"
+              href={item.documentId ? `/documents/${item.documentId}` : "/activity"}
+              key={item.id}
+              onClick={() => data.markCatchupRead(item.id)}
+            >
+              <span aria-hidden="true" className={`cu-icon sm ${item.type}`}>
+                {catchupIcon(item.type)}
+              </span>
+              <span className="cu-home-copy">
+                <strong>{item.title}</strong>
+                <small>{item.reason} · {formatRelativeTime(item.createdAt)}</small>
+              </span>
+              <span aria-hidden="true" className="cu-home-dot" />
+            </Link>
+          ))}
+        </div>
+      ) : (
+        <div className="cu-home-clear">
+          <span aria-hidden="true">✓</span>
           <div>
-            <strong>You&apos;re all caught up.</strong>
+            <strong>You&apos;re all caught up</strong>
             <p>No mentions, replies or deadlines need you right now.</p>
           </div>
         </div>
-      ) : (
-        <>
-          <div className="catchup-summary">
-            <span><b>{counts.replies}</b> replies</span>
-            <span><b>{counts.deadlines}</b> deadlines</span>
-            <span><b>{counts.files}</b> new files</span>
-            {counts.other ? <span><b>{counts.other}</b> other</span> : null}
-          </div>
-          <div className="catchup-list">
-            {items.map((item) => (
-              <Link
-                className="catchup-item"
-                href={item.documentId ? `/documents/${item.documentId}` : "/activity"}
-                key={item.id}
-                onClick={() => data.markCatchupRead(item.id)}
-              >
-                <span className={`catchup-kind ${item.type}`} aria-hidden="true">
-                  {item.type === "deadline" ? "▦" : item.type === "file" ? "↥" : item.type === "recognition" ? "★" : "✎"}
-                </span>
-                <span className="catchup-copy">
-                  <strong>{item.title}</strong>
-                  <span>{item.detail}</span>
-                  <small>{item.reason} · {formatRelativeTime(item.createdAt)}</small>
-                </span>
-                <span className="catchup-arrow" aria-hidden="true">→</span>
-              </Link>
-            ))}
-          </div>
-        </>
       )}
 
-      <div className="catchup-foot">
-        <span>{unread.length ? `${unread.length} item${unread.length === 1 ? "" : "s"} need a look` : "Nothing waiting"}</span>
-        <button className="link" onClick={openCatchup} type="button">Open my catch-up</button>
+      <div className="cu-home-side">
+        <span aria-hidden="true" className="cu-home-count">{unread.length}</span>
+        <button className="cu-home-cta" onClick={openCatchup} type="button">
+          {unread.length ? "Catch up" : "Review"}
+          <span aria-hidden="true">→</span>
+        </button>
+        <small>
+          {unread.length > items.length
+            ? `+${unread.length - items.length} more`
+            : unread.length
+              ? "Top of your list"
+              : "Nothing waiting"}
+        </small>
       </div>
     </section>
   );

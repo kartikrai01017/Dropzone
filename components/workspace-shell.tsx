@@ -536,7 +536,7 @@ function WorkspaceShellInner({ children }: { children: ReactNode }) {
         <div className="dz-modal-backdrop overlay-backdrop" onClick={() => setOverlay(null)}>
           <div aria-label="Catch-up" aria-modal="true" className="overlay-modal catchup-overlay" onClick={(event) => event.stopPropagation()} role="dialog">
             <button aria-label="Close catch-up" className="dz-modal-close" onClick={() => setOverlay(null)} type="button">×</button>
-            <CatchupView embedded />
+            <CatchupView />
           </div>
         </div>
       ) : null}
